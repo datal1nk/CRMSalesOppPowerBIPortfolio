@@ -2,6 +2,7 @@ createOrReplace
 
 	ref table 'Measures Table'
 
+		/// Measures the Average Engagement Duration Days for closed opportunities (Engaging & Prospecting)
 		measure 'Average Closed Opportunities Duration Days' = ```
 				CALCULATE(AVERAGE(sales_pipeline[Engagement Durations Days]),sales_pipeline[Open/Close Oppurtunity]="Closed") 
 				```
@@ -9,6 +10,7 @@ createOrReplace
 			displayFolder: Average
 			lineageTag: 82f34735-de02-4cfe-9ea8-a6afe781b896
 
+		/// Average closing amount.
 		measure 'Average Closing Amount' = AVERAGE(sales_pipeline[close_value])
 			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 			displayFolder: Average
@@ -16,6 +18,7 @@ createOrReplace
 
 			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
+		/// Measures the average closing amount for won opportunities.
 		measure 'Average Won Deal Amounts' = CALCULATE([Average Closing Amount],sales_pipeline[deal_stage]="Won")
 			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 			displayFolder: Average
@@ -23,25 +26,11 @@ createOrReplace
 
 			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
-		measure 'Average Won Opportunities Duration Days' = ```
-				CALCULATE(AVERAGE(sales_pipeline[Engagement Durations Days]),sales_pipeline[deal_stage]="Won") 
-				```
-			formatString: 0
-			displayFolder: Average
-			lineageTag: 87e6aba2-99b9-4386-9d11-064c199103f9
-
 		/// Measures the proportion of number of opportunities won over the combined count of won and lost opportunities.
 		measure 'Closed-Deal Win Rate' = DIVIDE([Won Opportunities Count],[Won and Lost Count],0)
 			formatString: 0.00%;-0.00%;0.00%
 			displayFolder: Percentage
 			lineageTag: 7941f7ce-c7ab-4f76-8a79-8b6505793ac6
-
-		measure 'Closing Date On Amount' = CALCULATE([Total Won Amount],USERELATIONSHIP('Date Table'[Date],sales_pipeline[close_date]))
-			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-			displayFolder: DollarAmounts
-			lineageTag: 1e7c0323-2980-432b-98cb-316ebb262089
-
-			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 		/// Count of deal_stage column items.
 		measure 'Deal Count' = COUNT(sales_pipeline[deal_stage])
@@ -83,6 +72,7 @@ createOrReplace
 			displayFolder: Duration
 			lineageTag: 5749527e-701f-489f-9fa2-fa29130a1fa9
 
+		/// Visual title for Open Opportunity Count Visual.
 		measure 'Open Opportunity Count Title' =
 				
 				VAR DIMType = SELECTEDVALUE(DIMParameter[Parameter Fields])
@@ -90,19 +80,6 @@ createOrReplace
 				RETURN
 				"Open Opportunity Count for "&DIMType
 			lineageTag: e9f72455-5461-4077-88d5-5de69fb2033f
-
-		measure 'Opportunity Age Band' =
-				
-				VAR AgeDays = [Open Opportunity Age Days]
-				RETURN
-				    SWITCH (
-				        TRUE (),
-				        AgeDays <= 30, "0–30 days",
-				        AgeDays <= 60, "31–60 days",
-				        AgeDays <= 90, "61–90 days",
-				        "91+ days"
-				    )
-			lineageTag: e18ebb65-eaf6-470d-b8f5-f7398992804e
 
 		/// Count of opportunity_id column.
 		measure 'Opportunity Count' = DISTINCTCOUNT(sales_pipeline[opportunity_id])
@@ -131,6 +108,7 @@ createOrReplace
 			displayFolder: TopN
 			lineageTag: 17452eff-4d40-4fe7-bbc8-a67bf472107e
 
+		/// The total amount for won opportunities.
 		measure 'Total Won Amount' = CALCULATE(SUM(sales_pipeline[close_value]),sales_pipeline[deal_stage]="Won")
 			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 			displayFolder: DollarAmounts
