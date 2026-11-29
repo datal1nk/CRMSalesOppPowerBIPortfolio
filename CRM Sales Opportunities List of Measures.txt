@@ -1,0 +1,158 @@
+createOrReplace
+
+	ref table 'Measures Table'
+
+		measure 'Average Closed Opportunities Duration Days' = ```
+				CALCULATE(AVERAGE(sales_pipeline[Engagement Durations Days]),sales_pipeline[Open/Close Oppurtunity]="Closed") 
+				```
+			formatString: 0
+			displayFolder: Average
+			lineageTag: 82f34735-de02-4cfe-9ea8-a6afe781b896
+
+		measure 'Average Closing Amount' = AVERAGE(sales_pipeline[close_value])
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: Average
+			lineageTag: 9cb68e7d-f4b1-4a7e-9986-56c73c0cb7f8
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Average Won Deal Amounts' = CALCULATE([Average Closing Amount],sales_pipeline[deal_stage]="Won")
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: Average
+			lineageTag: fc1f5040-ab06-4682-b5e8-93f59b374056
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Average Won Opportunities Duration Days' = ```
+				CALCULATE(AVERAGE(sales_pipeline[Engagement Durations Days]),sales_pipeline[deal_stage]="Won") 
+				```
+			formatString: 0
+			displayFolder: Average
+			lineageTag: 87e6aba2-99b9-4386-9d11-064c199103f9
+
+		/// Measures the proportion of number of opportunities won over the combined count of won and lost opportunities.
+		measure 'Closed-Deal Win Rate' = DIVIDE([Won Opportunities Count],[Won and Lost Count],0)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Percentage
+			lineageTag: 7941f7ce-c7ab-4f76-8a79-8b6505793ac6
+
+		measure 'Closing Date On Amount' = CALCULATE([Total Won Amount],USERELATIONSHIP('Date Table'[Date],sales_pipeline[close_date]))
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: DollarAmounts
+			lineageTag: 1e7c0323-2980-432b-98cb-316ebb262089
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		/// Count of deal_stage column items.
+		measure 'Deal Count' = COUNT(sales_pipeline[deal_stage])
+			formatString: 0
+			displayFolder: Count
+			lineageTag: e8195793-162f-4cb7-ae48-1c12a8cf6b65
+
+		/// Calulates the estimated value of products that are in the Engaging or Prospecting deal stage.
+		measure 'Estimated Open Pipeline Value' =
+				
+				SUMX (
+				    FILTER (
+				        sales_pipeline,
+				        sales_pipeline[deal_stage] IN { "Prospecting", "Engaging" }
+				    ),
+				    RELATED ( products[sales_price] )
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: DollarAmounts
+			lineageTag: 3cb21be8-0eee-415c-9eea-662fa18507bd
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		/// Count of lost opportunities.
+		measure 'Lost Opportunities Count' = CALCULATE([Opportunity Count],sales_pipeline[deal_stage] = "Lost")
+			formatString: 0
+			displayFolder: Count
+			lineageTag: c355bdd1-3334-4598-9584-7378b05fda7f
+
+		/// Count of opportunities in the Prospecting and Engaging deal stages.
+		measure 'Open Opportunities Count' = CALCULATE([Opportunity Count], sales_pipeline[deal_stage] IN {"Prospecting","Engaging"})
+			formatString: 0
+			displayFolder: Count
+			lineageTag: 12b20206-f526-49d2-9924-3f5df1f02fa3
+
+		/// Add Engagement Duration Says for Open opportunities.
+		measure 'Open Opportunity Age Days' = CALCULATE(SUM(sales_pipeline[Engagement Durations Days]),sales_pipeline[Open/Close Oppurtunity]="Open")
+			formatString: 0
+			displayFolder: Duration
+			lineageTag: 5749527e-701f-489f-9fa2-fa29130a1fa9
+
+		measure 'Open Opportunity Count Title' =
+				
+				VAR DIMType = SELECTEDVALUE(DIMParameter[Parameter Fields])
+				
+				RETURN
+				"Open Opportunity Count for "&DIMType
+			lineageTag: e9f72455-5461-4077-88d5-5de69fb2033f
+
+		measure 'Opportunity Age Band' =
+				
+				VAR AgeDays = [Open Opportunity Age Days]
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        AgeDays <= 30, "0–30 days",
+				        AgeDays <= 60, "31–60 days",
+				        AgeDays <= 90, "61–90 days",
+				        "91+ days"
+				    )
+			lineageTag: e18ebb65-eaf6-470d-b8f5-f7398992804e
+
+		/// Count of opportunity_id column.
+		measure 'Opportunity Count' = DISTINCTCOUNT(sales_pipeline[opportunity_id])
+			formatString: 0
+			displayFolder: Count
+			lineageTag: 8a0be7c1-b9e7-48e0-a471-45ed4219f3b0
+
+		/// Page title for Pipeline Analytics Page.
+		measure 'Pipeline Analytics Page' = "Pipeline Analytics"
+			displayFolder: PageTitle
+			lineageTag: 170a807b-e49e-4e49-a483-7b94dc7cfb97
+
+		/// Page title for home page of report.
+		measure 'Report Title' = "CRM Sales & Oppurtunities"
+			displayFolder: PageTitle
+			lineageTag: 3ad60882-d29a-4b3e-94a7-6161448145af
+
+		/// Shows the sales agent with the highest total won amount.
+		measure 'Sales Agent with Highest Total Sales' =
+				
+				VAR TopSaleAgent = TOPN(1,
+				                    SUMMARIZE(FILTER(sales_pipeline,sales_pipeline[deal_stage]="Won"),sales_pipeline[sales_agent],"Total Won Amount",SUM(sales_pipeline[close_value])),[Total Won Amount],DESC)
+				
+				RETURN
+				MAXX(TopSaleAgent,sales_pipeline[sales_agent])
+			displayFolder: TopN
+			lineageTag: 17452eff-4d40-4fe7-bbc8-a67bf472107e
+
+		measure 'Total Won Amount' = CALCULATE(SUM(sales_pipeline[close_value]),sales_pipeline[deal_stage]="Won")
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: DollarAmounts
+			lineageTag: a0004f4e-1d6b-4106-b088-b8ecac161702
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		/// Counts opportunities that are in the Won or Lost deal stage.
+		measure 'Won and Lost Count' = CALCULATE(COUNT(sales_pipeline[opportunity_id]),sales_pipeline[deal_stage] IN {"Won","Lost"})
+			formatString: 0
+			displayFolder: Count
+			lineageTag: 5e01fc26-6473-4411-89db-4db8fe577276
+
+		/// Percentage of won opportunities count over all deals count.
+		measure 'Won as % of All Opportunities' = DIVIDE([Won Opportunities Count],[Deal Count],0)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: Percentage
+			lineageTag: 38e8d0d8-9734-4c55-b28a-5aa1dc052217
+
+		/// Count of opportunities in won deal stage.
+		measure 'Won Opportunities Count' = CALCULATE([Opportunity Count],sales_pipeline[deal_stage] = "Won")
+			formatString: 0
+			displayFolder: Count
+			lineageTag: 4e99b1a8-d48b-4117-b03f-91bbc21814ac
+
