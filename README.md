@@ -102,6 +102,23 @@ Power Query was used to perform data cleansing and transformation tasks includin
 ## Measures Table
 <img width="347" height="812" alt="Measures Table Screenshot" src="https://github.com/user-attachments/assets/8ba1b582-24b5-44b4-aef3-f76e3d2aeaf7" />
 
+### Top Sales Agent Measure (showing name)
+```
+Sales Agent with Highest Total Sales = 
+VAR TopSaleAgent = TOPN(1,
+                     SUMMARIZE(
+                      FILTER(sales_pipeline,sales_pipeline[deal_stage]="Won"),
+                      sales_pipeline[sales_agent],"Total Won Amount",
+                      SUM(sales_pipeline[close_value])
+                     ),
+                   [Total Won Amount],
+                   DESC
+                    )
+
+RETURN
+MAXX(TopSaleAgent,sales_pipeline[sales_agent])
+```
+
 ### Revenue Metrics
 DAX
 ```
