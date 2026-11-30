@@ -200,29 +200,29 @@ Some notable findings from the analysis include:
 # 🚀 Advanced Power BI Features Demonstrated
 This project showcases several advanced Power BI techniques:
 ## DAX
-* ✅ Context Transition
-* ✅ CALCULATE
-* ✅ DIVIDE
-* ✅ SUMX
-* ✅ FILTER
-* ✅ RELATED
-* ✅ TOPN
-* ✅ SUMMARIZE
-* ✅ Dynamic Titles
-* ✅ Reusable Measures
+*  Context Transition
+*  CALCULATE
+*  DIVIDE
+*  SUMX
+*  FILTER
+*  RELATED
+*  TOPN
+*  SUMMARIZE
+*  Dynamic Titles
+*  Reusable Measures
   
 ## Report Features
-* ✅ Field Parameters
-* ✅ Dynamic Visual Switching
-* ✅ Custom KPI Cards
-* ✅ Interactive Filtering
-* ✅ Drill-Through Ready Design
-* ✅ Cross-Filtering Visuals
-* ✅ Responsive Dashboard Layout
+*  Field Parameters
+*  Dynamic Visual Switching
+*  Custom KPI Cards
+*  Interactive Filtering
+*  Drill-Through Ready Design
+*  Cross-Filtering Visuals
+*  Responsive Dashboard Layout
 
 ## Data Modeling
-* ✅ Star Schema Design
-* ✅ One-to-Many Relationships
-* ✅ Measures Table
-* ✅ Business Logic in DAX
-* ✅ Dimensional Modeling
+* Star Schema Design
+* One-to-Many Relationships
+* Measures Table
+* Business Logic in DAX
+* Dimensional Modeling
