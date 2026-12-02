@@ -1,6 +1,8 @@
 # CRM Sales & Opportunities Dashboard
 A Power BI dashboard designed to analyze CRM sales performance, opportunity pipeline health, sales team effectiveness, and product performance. This report transforms raw CRM opportunity data into actionable insights through interactive visualizations, custom DAX measures, and a dimensional data model.
-<img width="1552" height="877" alt="CRM Dashboard Home Page Screenshot" src="https://github.com/user-attachments/assets/9e062a9c-8160-4559-96f0-7f0ed98042fd" />
+
+<img width="1318" height="743" alt="CRM Dashboard Home Page Screenshot" src="https://github.com/user-attachments/assets/6368c12d-6eb1-4364-8267-e02c0031ff7c" />
+
 
 # Project Overview
 Sales organizations rely on CRM systems to understand how opportunities progress through the sales pipeline and identify the factors that drive revenue growth.
@@ -34,7 +36,8 @@ Key Insights
 *	Evaluate product performance and win rates
 *	Monitor the balance between open and closed opportunities
 
-<img width="1552" height="877" alt="CRM Dashboard Home Page Screenshot" src="https://github.com/user-attachments/assets/9e062a9c-8160-4559-96f0-7f0ed98042fd" />
+<img width="1318" height="743" alt="CRM Dashboard Home Page Screenshot" src="https://github.com/user-attachments/assets/45e9fd42-f0ca-40d8-b173-ed3cd5cb5e66" />
+
 
 
 # 🎯 Pipeline Analytics
